@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Cube Card</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+font-family:Arial;
+color:white;
+background:linear-gradient(270deg,#ff6a00,#ee0979,#00c6ff,#0072ff);
+background-size:800% 800%;
+animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.particle{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+opacity:0.6;
+animation:float linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+.scene{
+width:220px;
+height:220px;
+perspective:900px;
+cursor:pointer;
+}
+
+.cube{
+width:220px;
+height:220px;
+position:relative;
+transform-style:preserve-3d;
+animation:spin 0.35s linear infinite;
+}
+
+.face{
+position:absolute;
+width:220px;
+height:220px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+grid-template-rows:repeat(3,1fr);
+gap:6px;
+padding:6px;
+background:#111;
+border-radius:10px;
+}
+
+.square{border-radius:4px;}
+
+.red{background:#ff3b3b;}
+.blue{background:#2d7fff;}
+.green{background:#00c853;}
+.yellow{background:#ffd600;}
+.orange{background:#ff6d00;}
+.white{background:#ffffff;}
+
+.front{transform:translateZ(110px);}
+.back{transform:rotateY(180deg) translateZ(110px);}
+.right{transform:rotateY(90deg) translateZ(110px);}
+.left{transform:rotateY(-90deg) translateZ(110px);}
+.top{transform:rotateX(90deg) translateZ(110px);}
+.bottom{transform:rotateX(-90deg) translateZ(110px);}
+
+@keyframes spin{
+0%{transform:rotateX(0) rotateY(0);}
+100%{transform:rotateX(360deg) rotateY(720deg);}
+}
+
+.card{
+position:absolute;
+width:520px;
+height:330px;
+background:white;
+color:#111;
+border-radius:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:25px;
+line-height:1.6;
+font-size:18px;
+transform:scale(0);
+transition:0.7s;
+box-shadow:0 0 40px rgba(255,255,255,0.5);
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+opacity:0.9;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100vh) rotate(0);}
+100%{transform:translateY(100vh) rotate(720deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene" onclick="openCard()">
+
+<div class="cube" id="cube">
+<div class="face front"></div>
+<div class="face back"></div>
+<div class="face right"></div>
+<div class="face left"></div>
+<div class="face top"></div>
+<div class="face bottom"></div>
+</div>
+
+</div>
+
+<div class="card" id="card">
+<div>
+<b>Dear Mrs. Lakshmi,</b><br><br>
+Happy Birthday! 🎉<br><br>
+Vetha always speaks about you with so much love and inspiration.
+It’s clear she has a wonderful mother, and I’m sure you’re proud
+to have such a great daughter too. Wishing you good health,
+happiness, and a beautiful year ahead.<br><br>
+Best wishes,<br>
+<b>Yazh</b>
+</div>
+</div>
+
+<script>
+
+let faces=document.querySelectorAll(".face");
+
+faces.forEach(face=>{
+for(let i=0;i<9;i++){
+let sq=document.createElement("div");
+sq.classList.add("square");
+let colors=["red","blue","green","yellow","orange","white"];
+sq.classList.add(colors[Math.floor(Math.random()*colors.length)]);
+face.appendChild(sq);
+}
+});
+
+for(let i=0;i<60;i++){
+let p=document.createElement("div");
+p.className="particle";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(Math.random()*10+5)+"s";
+document.body.appendChild(p);
+}
+
+function openCard(){
+document.getElementById("cube").style.animation="none";
+let card=document.getElementById("card");
+card.style.transform="scale(1)";
+
+for(let i=0;i<120;i++){
+let conf=document.createElement("div");
+conf.className="confetti";
+conf.style.left=Math.random()*100+"vw";
+conf.style.background="hsl("+Math.random()*360+",100%,50%)";
+conf.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(conf);
+}
+}
+
+</script>
+
+</body>
+</html>
